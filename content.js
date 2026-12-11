@@ -86,7 +86,7 @@ window.CONTENT = {
     question: {
         menuTitle: "A major shift",
         kicker: "A major shift",
-        intro: "But While we have been working to solve this problem, we have also been observing another major shift in technology: **“Artificial Intelligence”**.",
+        intro: "And After solving this problem, we have also observed another major shift in technology: **“Artificial Intelligence”**.",
         statement: "AI is changing the way people are ==working==!",
         question: "How do we help organizations ==adapt==?",
         // labels inside the AI automation illustration
