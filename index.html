@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yupidoc — From Knowledge to YupiBrains</title>
+  <link rel="icon" href="assets/img/yupi_favicon(180x180).png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gradMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="gradWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <radialGradient id="gradGlow">
+      <stop offset="0" stop-color="#4F46E5" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="i-api" viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13v14H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h13"/></symbol>
+  <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2.4.6 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M4 15l5-5 4 3 7-7"/><path d="M15 6h5v5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.6-1.5-3-1.5-1.8 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.5 0-2.6-.6-3-1.6M12 6v1.5M12 16.5V18"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M2 12v3M22 12v3M10 16.5h4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 01-12 0z"/><path d="M12 17v5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.9-3M4 4v4h4M4 13a8 8 0 0014.9 3M20 20v-4h-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-gear-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M12 3v18M12 5h7l2 2.5L19 10h-7M12 12H5l-2 2.5L5 17h7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0012 3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <!-- stylised brain -->
+  <symbol id="brain" viewBox="0 0 120 100">
+    <path d="M58 12C48 4 32 6 28 16 16 14 8 26 12 36 4 42 4 56 12 62 8 72 16 84 28 82c4 10 20 12 30 4z"/>
+    <path d="M62 12c10-8 26-6 30 4 12-2 20 10 16 20 8 6 8 20 0 26 4 10-4 22-16 20-4 10-20 12-30 4z"/>
+    <path d="M28 16c6 10 2 16-6 18M12 62c10-4 16 2 18 10M58 40c-10-2-16 6-24 6M58 62c-8 2-12 10-10 18M40 24c4 6 10 6 14 4"/>
+    <path d="M92 16c-6 10-2 16 6 18M108 62c-10-4-16 2-18 10M62 40c10-2 16 6 24 6M62 62c8 2 12 10 10 18M80 24c-4 6-10 6-14 4"/>
+  </symbol>
+</svg>
+
+<!-- ============ BACKGROUND ============ -->
+
+<div class="progress"><div class="progress-bar"></div></div>
+
+<main class="deck">
+  <div class="stage" id="stage">
+
+    <!-- persistent chrome -->
+    <div class="chrome-brand">
+      <img class="chrome-logo" src="assets/img/yupi_logo_with_name.png" alt="YupiDoc">
+    </div>
+    <div class="chrome-counter"><b class="cnt-cur">01</b> <span>/</span> <span class="cnt-total">07</span><em class="cnt-title"></em></div>
+
+    <!-- =========================================================
+         SLIDE 1 — COVER : Yupidoc
+    ========================================================== -->
+    <section class="slide s-cover" data-title-key="cover.menuTitle">
+      <!-- Founder intro: shown first, hidden on the first → press -->
+      <div class="founder">
+        <div class="founder-photo reveal" style="--i:0">
+          <span class="founder-ring"></span>
+          <img src="assets/img/founder/my-avatar.png" alt="Promesse Kayenga">
+        </div>
+        <div class="founder-text">
+          <div class="kicker reveal" style="--i:1"><span class="kdot"></span><span data-text="founder.kicker"></span></div>
+          <h1 class="founder-name reveal" style="--i:2" data-text="founder.name"></h1>
+          <p class="founder-role reveal" style="--i:3" data-text="founder.role"></p>
+        </div>
+      </div>
+      <span class="step intro-step" data-slide-class="intro-done"></span>
+
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="cover.kicker"></span></div>
+
+          <h1 class="cover-brand reveal" style="--i:1">
+            <img class="cover-logo" src="assets/img/yupi_logo_with_name.png" alt="YupiDoc">
+          </h1>
+
+          <p class="lead reveal" style="--i:3" data-text="cover.description"></p>
+        </div>
+
+        <!-- Carousel: product screenshots (images + labels are set in content.js) -->
+        <div class="cover-right reveal" style="--i:2">
+          <div class="carousel" id="carousel">
+            <div class="car-stage"></div>
+            <div class="car-tabs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2 — BORN FROM A TRUE STORY
+    ========================================================== -->
+    <section class="slide s-story" data-title-key="story.menuTitle">
+      <div class="story-grid">
+        <div class="story-left">
+          <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="story.kicker"></span></div>
+          <h2 class="reveal" style="--i:1" data-text="story.title"></h2>
+
+          <div class="point step">
+            <span class="pi"><svg class="ic"><use href="#i-folder"/></svg></span>
+            <p data-text="story.point1"></p>
+          </div>
+          <div class="point step">
+            <span class="pi pi-pink"><svg class="ic"><use href="#i-users"/></svg></span>
+            <p data-text="story.point2"></p>
+          </div>
+          <div class="comes-in step fx-zoom" data-slide-class="converged" data-text="story.conclusion"></div>
+        </div>
+
+        <!-- Illustration: chaos → order -->
+        <div class="chaos reveal" style="--i:2">
+          <svg class="chaos-lines" viewBox="-380 -380 760 760">
+            <g class="messy">
+              <path d="M-250 -280 L 220 -250 L 300 40 L -60 190 L -300 230 L -310 -40 Z"/>
+              <path d="M-250 -280 L -60 190 M 220 -250 L -300 230 M 140 280 L -310 -40 M 300 40 L -250 -280"/>
+            </g>
+            <g class="spokes">
+              <circle r="270" class="ring"/>
+              <circle r="200" class="ring ring2"/>
+              <line x2="0" y2="-200"/><line x2="141" y2="-141"/><line x2="200" y2="0"/><line x2="141" y2="141"/>
+              <line x2="0" y2="200"/><line x2="-141" y2="141"/><line x2="-200" y2="0"/><line x2="-141" y2="-141"/>
+            </g>
+          </svg>
+
+          <div class="bit" style="--x:-250px;--y:-280px;--cx:0px;--cy:-270px;--r:-9deg;--k:0;--f:-1s"><div class="bit-in"><svg class="ic"><use href="#i-mail"/></svg>Emails</div></div>
+          <div class="bit" style="--x:220px;--y:-250px;--cx:191px;--cy:-191px;--r:7deg;--k:1;--f:-2s"><div class="bit-in"><svg class="ic"><use href="#i-chat"/></svg>Chat threads</div></div>
+          <div class="bit" style="--x:290px;--y:40px;--cx:270px;--cy:0px;--r:-5deg;--k:2;--f:-3s"><div class="bit-in"><svg class="ic"><use href="#i-folder"/></svg>Shared drives</div></div>
+          <div class="bit" style="--x:150px;--y:290px;--cx:191px;--cy:191px;--r:10deg;--k:3;--f:-.5s"><div class="bit-in"><svg class="ic"><use href="#i-sheet"/></svg>Spreadsheets</div></div>
+          <div class="bit" style="--x:-90px;--y:200px;--cx:0px;--cy:270px;--r:-12deg;--k:4;--f:-2.5s"><div class="bit-in"><svg class="ic"><use href="#i-note"/></svg>Sticky notes</div></div>
+          <div class="bit" style="--x:-280px;--y:250px;--cx:-191px;--cy:191px;--r:6deg;--k:5;--f:-1.5s"><div class="bit-in"><svg class="ic"><use href="#i-slides"/></svg>Old slides</div></div>
+          <div class="bit" style="--x:-300px;--y:-40px;--cx:-270px;--cy:0px;--r:-4deg;--k:6;--f:-3.5s"><div class="bit-in"><svg class="ic"><use href="#i-book"/></svg>Outdated wikis</div></div>
+          <div class="bit" style="--x:40px;--y:-140px;--cx:-191px;--cy:-191px;--r:8deg;--k:7;--f:-.8s"><div class="bit-in"><svg class="ic"><use href="#i-user"/></svg>People's heads</div></div>
+
+          <!-- confused newcomer -->
+          <div class="newbie">
+            <svg viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="74" class="nb-bg"/>
+              <circle cx="80" cy="62" r="22" class="nb-body"/>
+              <path d="M40 128c0-24 18-36 40-36s40 12 40 36" class="nb-body"/>
+            </svg>
+            <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
+          </div>
+
+          <!-- Yupidoc hub -->
+          <div class="hub">
+            <div class="hub-pulse"></div>
+            <img class="logo-img" src="assets/img/yupi_favicon(180x180).png" alt="Yupidoc logo">
+            <span>Yupidoc</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 3 — WHY YUPIDOC EXISTS
+    ========================================================== -->
+    <section class="slide s-why" data-title-key="why.menuTitle">
+      <div class="why-head">
+        <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="why.kicker"></span></div>
+        <h2 class="reveal" style="--i:1" data-text="why.title"></h2>
+      </div>
+
+      <div class="why-cards">
+        <!-- 1 Centralize -->
+        <article class="wcard step">
+          <div class="wart">
+            <svg viewBox="0 0 320 170" class="art">
+              <g class="flowlines">
+                <path d="M62 42 C110 42 120 80 150 82"/>
+                <path d="M62 128 C110 128 120 92 150 90"/>
+                <path d="M258 42 C210 42 200 80 172 82"/>
+                <path d="M258 128 C210 128 200 92 172 90"/>
+              </g>
+              <g class="tile-sm"><rect x="22" y="22" width="40" height="40" rx="11"/><use href="#i-mail" x="31" y="31" width="22" height="22"/></g>
+              <g class="tile-sm"><rect x="22" y="108" width="40" height="40" rx="11"/><use href="#i-chat" x="31" y="117" width="22" height="22"/></g>
+              <g class="tile-sm"><rect x="258" y="22" width="40" height="40" rx="11"/><use href="#i-sheet" x="267" y="31" width="22" height="22"/></g>
+              <g class="tile-sm"><rect x="258" y="108" width="40" height="40" rx="11"/><use href="#i-folder" x="267" y="117" width="22" height="22"/></g>
+              <g class="stack">
+                <rect x="118" y="44" width="84" height="64" rx="14" class="st3"/>
+                <rect x="112" y="54" width="96" height="70" rx="15" class="st2"/>
+                <rect x="104" y="66" width="112" height="76" rx="16" class="st1"/>
+                <use href="#i-layers" x="144" y="84" width="32" height="32" class="st-ic"/>
+              </g>
+            </svg>
+          </div>
+          <span class="wnum">01</span>
+          <h3 data-text="why.cards.0.title"></h3>
+          <p data-text="why.cards.0.text"></p>
+        </article>
+
+        <!-- 2 AI assistant -->
+        <article class="wcard step">
+          <div class="wart">
+            <svg viewBox="0 0 320 170" class="art">
+              <rect x="40" y="14" width="240" height="142" rx="18" class="panel"/>
+              <rect x="128" y="30" width="136" height="30" rx="12" class="bub-q"/>
+              <text x="196" y="50" text-anchor="middle" class="bub-t">Where is the travel policy?</text>
+              <circle cx="66" cy="84" r="14" class="avatar"/>
+              <use href="#i-spark" x="56" y="74" width="20" height="20" class="av-ic"/>
+              <rect x="88" y="70" width="160" height="56" rx="12" class="bub-a"/>
+              <rect x="102" y="84" width="118" height="7" rx="3.5" class="sk"/>
+              <rect x="102" y="98" width="86" height="7" rx="3.5" class="sk"/>
+              <rect x="102" y="112" width="56" height="7" rx="3.5" class="sk sk-acc"/>
+              <g class="dots"><circle cx="104" cy="142" r="3.5"/><circle cx="116" cy="142" r="3.5"/><circle cx="128" cy="142" r="3.5"/></g>
+            </svg>
+          </div>
+          <span class="wnum">02</span>
+          <h3 data-text="why.cards.1.title"></h3>
+          <p data-text="why.cards.1.text"></p>
+        </article>
+
+        <!-- 3 Reduce dependency -->
+        <article class="wcard step">
+          <div class="wart">
+            <svg viewBox="0 0 320 170" class="art">
+              <circle cx="110" cy="88" r="58" class="halo"/>
+              <circle cx="110" cy="70" r="18" class="person"/>
+              <path d="M76 128c0-20 15-30 34-30s34 10 34 30" class="person"/>
+              <g class="ans a1"><rect x="174" y="22" width="120" height="34" rx="11"/><circle cx="194" cy="39" r="9" class="ok"/><path d="M189 39l3.5 3.5 6-6.5" class="okc"/><rect x="210" y="35" width="70" height="7" rx="3.5" class="sk"/></g>
+              <g class="ans a2"><rect x="186" y="68" width="120" height="34" rx="11"/><circle cx="206" cy="85" r="9" class="ok"/><path d="M201 85l3.5 3.5 6-6.5" class="okc"/><rect x="222" y="81" width="64" height="7" rx="3.5" class="sk"/></g>
+              <g class="ans a3"><rect x="174" y="114" width="120" height="34" rx="11"/><circle cx="194" cy="131" r="9" class="ok"/><path d="M189 131l3.5 3.5 6-6.5" class="okc"/><rect x="210" y="127" width="76" height="7" rx="3.5" class="sk"/></g>
+            </svg>
+          </div>
+          <span class="wnum">03</span>
+          <h3 data-text="why.cards.2.title"></h3>
+          <p data-text="why.cards.2.text"></p>
+        </article>
+
+        <!-- 4 Formats -->
+        <article class="wcard step">
+          <div class="wart">
+            <svg viewBox="0 0 320 170" class="art">
+              <g class="fmt f1">
+                <rect x="18" y="26" width="88" height="118" rx="14"/>
+                <rect x="32" y="42" width="44" height="8" rx="4" class="sk sk-acc"/>
+                <rect x="32" y="60" width="60" height="6" rx="3" class="sk"/>
+                <rect x="32" y="74" width="52" height="6" rx="3" class="sk"/>
+                <rect x="32" y="88" width="60" height="6" rx="3" class="sk"/>
+                <rect x="32" y="102" width="40" height="6" rx="3" class="sk"/>
+                <text x="62" y="134" text-anchor="middle" class="fmt-t">Docs</text>
+              </g>
+              <g class="fmt f2">
+                <rect x="116" y="16" width="88" height="128" rx="14"/>
+                <rect x="128" y="30" width="64" height="48" rx="9" class="vid"/>
+                <path d="M154 45l14 9-14 9z" class="playp"/>
+                <rect x="128" y="92" width="64" height="6" rx="3" class="sk"/>
+                <rect x="128" y="92" width="38" height="6" rx="3" class="sk sk-pink"/>
+                <text x="160" y="134" text-anchor="middle" class="fmt-t">Courses</text>
+              </g>
+              <g class="fmt f3">
+                <rect x="214" y="26" width="88" height="118" rx="14"/>
+                <rect x="226" y="40" width="34" height="16" rx="5" class="get"/>
+                <text x="243" y="52" text-anchor="middle" class="get-t">GET</text>
+                <text x="228" y="80" class="code-t">{</text>
+                <rect x="240" y="74" width="44" height="6" rx="3" class="sk sk-cyan"/>
+                <rect x="240" y="88" width="34" height="6" rx="3" class="sk"/>
+                <text x="228" y="110" class="code-t">}</text>
+                <text x="258" y="134" text-anchor="middle" class="fmt-t">REST API</text>
+              </g>
+            </svg>
+          </div>
+          <span class="wnum">04</span>
+          <h3 data-text="why.cards.3.title"></h3>
+          <p data-text="why.cards.3.text"></p>
+        </article>
+      </div>
+
+      <!-- Step 5: all services are live — replaces the cards -->
+      <span class="step live-step" data-slide-class="why-live"></span>
+      <div class="why-livepanel">
+        <div class="lv-left">
+          <div class="kicker"><span class="kdot lv-pulse"></span><span data-text="why.live.kicker"></span></div>
+          <h2 data-text="why.live.title"></h2>
+        </div>
+        <div class="lv-cycle">
+          <svg class="lv-svg" viewBox="0 0 760 760">
+            <circle cx="380" cy="380" r="310" class="lv-orbit"/>
+            <path id="lv0" d="M380 380 L380 70" class="lv-line"/><path id="lv1" d="M380 380 L690 380" class="lv-line"/><path id="lv2" d="M380 380 L380 690" class="lv-line"/><path id="lv3" d="M380 380 L70 380" class="lv-line"/>
+            <circle r="6" class="lv-dot"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite"><mpath href="#lv0"/></animateMotion></circle><circle r="6" class="lv-dot"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#lv1"/></animateMotion></circle><circle r="6" class="lv-dot"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#lv2"/></animateMotion></circle><circle r="6" class="lv-dot"><animateMotion dur="2.4s" begin="1.7999999999999998s" repeatCount="indefinite"><mpath href="#lv3"/></animateMotion></circle>
+          </svg>
+          <div class="lv-core">
+            <span class="lv-ring"></span>
+            <img src="assets/img/yupi_favicon(180x180).png" alt="Yupidoc">
+          </div>
+          <div class="lv-node" style="left:380px; top:70px; --d:0;">
+            <span class="lv-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b data-text="why.live.services.0"></b>
+            <span class="lv-status"><i></i><span data-text="why.live.status"></span></span>
+          </div>
+          <div class="lv-node" style="left:690px; top:380px; --d:1;">
+            <span class="lv-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b data-text="why.live.services.1"></b>
+            <span class="lv-status"><i></i><span data-text="why.live.status"></span></span>
+          </div>
+          <div class="lv-node" style="left:380px; top:690px; --d:2;">
+            <span class="lv-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b data-text="why.live.services.2"></b>
+            <span class="lv-status"><i></i><span data-text="why.live.status"></span></span>
+          </div>
+          <div class="lv-node" style="left:70px; top:380px; --d:3;">
+            <span class="lv-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+            <b data-text="why.live.services.3"></b>
+            <span class="lv-status"><i></i><span data-text="why.live.status"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 4 — THE QUESTION
+    ========================================================== -->
+    <section class="slide s-question" data-title-key="question.menuTitle">
+      <div class="shift-grid">
+        <div class="shift-left">
+          <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="question.kicker"></span></div>
+          <p class="shift-intro reveal" style="--i:1" data-text="question.intro"></p>
+          <p class="shift-statement step" data-text="question.statement"></p>
+          <h2 class="shift-question step fx-zoom" data-text="question.question"></h2>
+        </div>
+
+        <!-- Illustration: AI automation pipeline -->
+        <div class="auto reveal" style="--i:2">
+          <svg class="auto-svg" viewBox="0 0 820 640">
+            <g class="auto-lines">
+              <path id="aIn1" d="M190 136 C260 136 250 320 310 320"/>
+              <path id="aIn2" d="M190 320 L310 320"/>
+              <path id="aIn3" d="M190 504 C260 504 250 320 310 320"/>
+              <path id="aOut1" d="M510 320 C570 320 560 136 610 136"/>
+              <path id="aOut2" d="M510 320 L610 320"/>
+              <path id="aOut3" d="M510 320 C570 320 560 504 610 504"/>
+            </g>
+            <g class="auto-dots">
+              <circle r="6"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#aIn1"/></animateMotion></circle>
+              <circle r="6"><animateMotion dur="1.8s" begin="-.6s" repeatCount="indefinite"><mpath href="#aIn2"/></animateMotion></circle>
+              <circle r="6"><animateMotion dur="1.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#aIn3"/></animateMotion></circle>
+              <circle r="6" class="out"><animateMotion dur="1.8s" begin="-.3s" repeatCount="indefinite"><mpath href="#aOut1"/></animateMotion></circle>
+              <circle r="6" class="out"><animateMotion dur="1.8s" begin="-.9s" repeatCount="indefinite"><mpath href="#aOut2"/></animateMotion></circle>
+              <circle r="6" class="out"><animateMotion dur="1.8s" begin="-1.5s" repeatCount="indefinite"><mpath href="#aOut3"/></animateMotion></circle>
+            </g>
+            <g class="chip-pins">
+              <path d="M350 200v20M390 200v20M430 200v20M470 200v20M350 420v20M390 420v20M430 420v20M470 420v20M290 260h20M290 300h20M290 340h20M290 380h20M510 260h20M510 300h20M510 340h20M510 380h20"/>
+            </g>
+          </svg>
+
+          <div class="auto-in" style="top:100px"><svg class="ic"><use href="#i-doc"/></svg><span data-text="question.illustration.inputs.0"></span></div>
+          <div class="auto-in" style="top:284px"><svg class="ic"><use href="#i-mail"/></svg><span data-text="question.illustration.inputs.1"></span></div>
+          <div class="auto-in" style="top:468px"><svg class="ic"><use href="#i-sheet"/></svg><span data-text="question.illustration.inputs.2"></span></div>
+
+          <div class="chip">
+            <div class="chip-ring"></div>
+            <div class="chip-core">
+              <svg class="ic chip-spark"><use href="#i-spark"/></svg>
+              <span data-text="question.illustration.core"></span>
+            </div>
+          </div>
+          <div class="auto-status"><svg class="ic gear-ic"><use href="#i-gear-sm"/></svg><span data-text="question.illustration.status"></span></div>
+
+          <div class="auto-out" style="top:100px;--d:0s"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span data-text="question.illustration.outputs.0"></span></div>
+          <div class="auto-out" style="top:284px;--d:.6s"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span data-text="question.illustration.outputs.1"></span></div>
+          <div class="auto-out" style="top:468px;--d:1.2s"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span data-text="question.illustration.outputs.2"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5 — ADAPTATION TO THE AI ERA
+    ========================================================== -->
+    <section class="slide s-era" data-title-key="aiEra.menuTitle">
+      <div class="era-head">
+        <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="aiEra.kicker"></span></div>
+        <h2 class="reveal" style="--i:1" data-text="aiEra.title"></h2>
+      </div>
+
+      <div class="era-flow">
+        <!-- AI everywhere -->
+        <article class="ecard reveal" style="--i:2">
+          <div class="eart">
+            <div class="ind-grid">
+              <div class="ind"><svg class="ic"><use href="#i-code"/></svg>Software engineering<span class="ai-badge"><svg class="ic"><use href="#i-spark"/></svg></span></div>
+              <div class="ind"><svg class="ic"><use href="#i-chart"/></svg>Sales<span class="ai-badge"><svg class="ic"><use href="#i-spark"/></svg></span></div>
+              <div class="ind"><svg class="ic"><use href="#i-coin"/></svg>Finance<span class="ai-badge"><svg class="ic"><use href="#i-spark"/></svg></span></div>
+              <div class="ind ind-more"><svg class="ic"><use href="#i-more"/></svg>And many others</div>
+            </div>
+          </div>
+          <span class="estep" data-text="aiEra.stages.0.label"></span>
+          <h3 data-text="aiEra.stages.0.title"></h3>
+          <p data-text="aiEra.stages.0.text"></p>
+        </article>
+
+        <div class="earrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+
+        <!-- Automation -->
+        <article class="ecard step">
+          <div class="eart gears-art">
+            <svg viewBox="0 0 300 190" class="gears">
+              <g class="gear g1" transform="translate(110 100)"><path data-gear="12,62,50"/><circle r="20" class="hole"/></g>
+              <g class="gear g2" transform="translate(206 66)"><path data-gear="9,42,33"/><circle r="13" class="hole"/></g>
+              <g class="gear g3" transform="translate(214 150)"><path data-gear="7,30,23"/><circle r="9" class="hole"/></g>
+            </svg>
+            <div class="auto-chip c1"><svg class="ic"><use href="#i-check"/></svg>Task automated</div>
+            <div class="auto-chip c2"><svg class="ic"><use href="#i-robot"/></svg>Agent running</div>
+          </div>
+          <span class="estep" data-text="aiEra.stages.1.label"></span>
+          <h3 data-text="aiEra.stages.1.title"></h3>
+          <p data-text="aiEra.stages.1.text"></p>
+        </article>
+
+        <div class="earrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+
+        <!-- Needs people -->
+        <article class="ecard ecard-hl step">
+          <div class="eart needs">
+            <div class="need" style="--i:0"><span class="ni"><svg class="ic"><use href="#i-sign"/></svg></span><span data-text="aiEra.peopleProvide.0"></span></div>
+            <div class="need" style="--i:1"><span class="ni ni-pink"><svg class="ic"><use href="#i-list"/></svg></span><span data-text="aiEra.peopleProvide.1"></span></div>
+            <div class="need" style="--i:2"><span class="ni ni-cyan"><svg class="ic"><use href="#i-bulb"/></svg></span><span data-text="aiEra.peopleProvide.2"></span></div>
+          </div>
+          <span class="estep" data-text="aiEra.stages.2.label"></span>
+          <h3 data-text="aiEra.stages.2.title"></h3>
+          <p data-text="aiEra.stages.2.text"></p>
+        </article>
+      </div>
+
+      <div class="era-banner step">
+        <div class="eb-icon"><svg class="ic"><use href="#i-users"/></svg></div>
+        <div class="eb-claim" data-text="aiEra.claim"></div>
+        <span class="eb-arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 6 — INTRODUCING YUPIBRAINS
+    ========================================================== -->
+    <section class="slide s-brains" data-title-key="yupiBrains.menuTitle">
+      <div class="brains-head">
+        <div>
+          <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="yupiBrains.kicker"></span></div>
+          <h2 class="brains-title reveal" style="--i:1" data-text="yupiBrains.title"></h2>
+        </div>
+        <div class="brains-sub reveal" style="--i:2">
+          <p class="bs-big" data-text="yupiBrains.headline"></p>
+          <p data-text="yupiBrains.subtitle"></p>
+        </div>
+      </div>
+
+      <div class="bridge reveal" style="--i:3">
+        <svg class="bridge-svg" viewBox="0 0 1680 420">
+          <defs>
+            <linearGradient id="lineGrad" x1="0" x2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+          </defs>
+          <g class="base-lines">
+            <path id="pIn"  d="M380 210 L720 210"/>
+            <path id="pO1"  d="M1000 210 C1160 210 1180 60 1340 60"/>
+            <path id="pO2"  d="M1000 210 L1340 210"/>
+            <path id="pO3"  d="M1000 210 C1160 210 1180 360 1340 360"/>
+            <path id="pBack" d="M1340 384 C1100 470 560 470 210 312" class="back-line"/>
+          </g>
+          <g class="flow flow-out">
+            <circle r="7"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#pIn"/></animateMotion></circle>
+            <circle r="7"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite"><mpath href="#pIn"/></animateMotion></circle>
+            <circle r="7"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#pO2"/></animateMotion></circle>
+            <circle r="7"><animateMotion dur="1.8s" begin="-.9s" repeatCount="indefinite"><mpath href="#pO2"/></animateMotion></circle>
+          </g>
+          <g class="flow flow-connect">
+            <circle r="7"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#pO1"/></animateMotion></circle>
+            <circle r="7"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath href="#pO1"/></animateMotion></circle>
+            <circle r="7"><animateMotion dur="2s" begin="-.5s" repeatCount="indefinite"><mpath href="#pO3"/></animateMotion></circle>
+            <circle r="7"><animateMotion dur="2s" begin="-1.5s" repeatCount="indefinite"><mpath href="#pO3"/></animateMotion></circle>
+          </g>
+          <g class="flow flow-back">
+            <circle r="8"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pBack"/></animateMotion></circle>
+            <circle r="8"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite"><mpath href="#pBack"/></animateMotion></circle>
+            <circle r="8"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite"><mpath href="#pBack"/></animateMotion></circle>
+          </g>
+          <path id="pBackLabel" d="M210 312 C560 470 1100 470 1340 384" fill="none" stroke="none"/>
+          <text class="back-label" dy="-16"><textPath href="#pBackLabel" startOffset="50%" text-anchor="middle">experience &amp; learnings flow back</textPath></text>
+        </svg>
+
+        <!-- Left: Yupidoc -->
+        <div class="node node-left">
+          <div class="nl-head"><img class="logo-img" src="assets/img/yupi_favicon(180x180).png" alt=""><div><b>Yupidoc</b><span>Company knowledge</span></div></div>
+          <div class="nl-tags">
+            <span><svg class="ic"><use href="#i-doc"/></svg>Docs</span>
+            <span><svg class="ic"><use href="#i-sign"/></svg>Decisions</span>
+            <span><svg class="ic"><use href="#i-list"/></svg>Instructions</span>
+          </div>
+        </div>
+
+        <!-- Center: brain -->
+        <div class="brain-node">
+          <span class="bn-burst"></span>
+          <div class="bn-ring r1"></div>
+          <div class="bn-ring r2"></div>
+          <div class="bn-core">
+            <img class="mascot" src="assets/img/yupi-brain.png" alt="YupiBrains robot">
+          </div>
+          <div class="bn-label">YupiBrains</div>
+        </div>
+
+        <!-- Right: where work happens -->
+        <div class="node node-right n1"><span class="nr-ic"><svg class="ic"><use href="#i-spark"/></svg></span><div><b>AI agents</b><span>Assistants &amp; copilots</span></div></div>
+        <div class="node node-right n2"><span class="nr-ic nr-cyan"><svg class="ic"><use href="#i-grid"/></svg></span><div><b>Platforms</b><span>Tools your teams use</span></div></div>
+        <div class="node node-right n3"><span class="nr-ic nr-pink"><svg class="ic"><use href="#i-robot"/></svg></span><div><b>Robots</b><span>Automated workflows</span></div></div>
+      </div>
+
+      <div class="brains-cards">
+        <article class="bcard step" data-slide-class="st-out">
+          <span class="bc-ic"><svg class="ic"><use href="#i-arrow"/></svg></span>
+          <div><h3 data-text="yupiBrains.cards.0.title"></h3><p data-text="yupiBrains.cards.0.text"></p></div>
+        </article>
+        <article class="bcard step" data-slide-class="st-connect">
+          <span class="bc-ic bc-cyan"><svg class="ic"><use href="#i-plug"/></svg></span>
+          <div><h3 data-text="yupiBrains.cards.1.title"></h3><p data-text="yupiBrains.cards.1.text"></p></div>
+        </article>
+        <article class="bcard step" data-slide-class="st-back">
+          <span class="bc-ic bc-pink"><svg class="ic"><use href="#i-loop"/></svg></span>
+          <div><h3 data-text="yupiBrains.cards.2.title"></h3><p data-text="yupiBrains.cards.2.text"></p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7 — OUR CONTRIBUTION
+    ========================================================== -->
+    <section class="slide s-close" data-title-key="closing.menuTitle">
+      <!-- Thank-you: waving YupiBrains mascot -->
+      <div class="ty-art reveal" style="--i:0">
+        <span class="ty-ring r1"></span>
+        <span class="ty-ring r2"></span>
+        <span class="ty-spark s1">✦</span>
+        <span class="ty-spark s2">✦</span>
+        <span class="ty-spark s3">✦</span>
+        <img class="ty-mascot" src="assets/img/yupi-brain.png" alt="YupiBrains robot waving">
+      </div>
+      <h2 class="ty-title reveal" style="--i:1" data-text="closing.title"></h2>
+
+      <div class="cta shown reveal" style="--i:2">
+        <span data-text="closing.callToAction"></span>
+        <span class="cta-arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </section>
+
+    <!-- controls -->
+    <nav class="controls">
+      <button class="ctl" id="prevBtn" aria-label="Previous"><svg class="ic"><use href="#i-left"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="ctl" id="nextBtn" aria-label="Next"><svg class="ic"><use href="#i-right"/></svg></button>
+      <button class="ctl" id="fsBtn" aria-label="Fullscreen"><svg class="ic"><use href="#i-full"/></svg></button>
+    </nav>
+    <div class="hint" id="hint">Use <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> fullscreen</div>
+  </div>
+</main>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
