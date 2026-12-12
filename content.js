@@ -107,12 +107,8 @@ window.CONTENT = {
         subtitle: "Where experts can collaborate on ==context== and ==instructions==.",
         cards: [
             {
-                title: "It brings knowledge closer to work",
-                text: "Provides AI agents, platforms and robots with the right information and instructions.",
-            },
-            {
-                title: "Connects to any platform",
-                text: "Lets different AI-powered tools access the knowledge they need from Yupidoc.",
+                title: "It lets any platform connect",
+                text: "So different AI-powered tools can access the knowledge they need from Yupidoc.",
             },
             {
                 title: "It learns from experience",

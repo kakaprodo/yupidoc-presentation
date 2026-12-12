@@ -842,3 +842,5 @@ h3 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -.01e
 .s-question .shift-grid { align-items: start; }
 .s-question .shift-left { margin-top: 130px; }
 .s-question .qart { align-self: center; }
+.s-brains .brains-cards { grid-template-columns: repeat(2, 1fr); }
+.s-brains .brains-cards { margin-top: 50px; }
