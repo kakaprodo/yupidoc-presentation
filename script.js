@@ -77,7 +77,7 @@
       const on = i < shown;
       el.classList.toggle('shown', on);
       const c = el.dataset.slideClass;
-      if (c) s.classList.toggle(c, on);
+      if (c) c.split(/\s+/).forEach(k => s.classList.toggle(k, on));   // supports several classes
     });
     const steps = stepsOf(s).length;
     const frac = steps ? shown / steps : 1;
@@ -93,7 +93,7 @@
       s.classList.toggle('past', k < cur);
       if (changed && k !== cur) {
         // reset slide-level state classes on slides we leave
-        stepsOf(s).forEach(el => { el.classList.remove('shown'); if (el.dataset.slideClass) s.classList.remove(el.dataset.slideClass); });
+        stepsOf(s).forEach(el => { el.classList.remove('shown'); if (el.dataset.slideClass) s.classList.remove(...el.dataset.slideClass.split(/\s+/)); });
       }
     });
     shown = revealAll ? stepsOf(slides[cur]).length : 0;
@@ -257,4 +257,67 @@
   go(Number.isFinite(fromHash) ? Math.min(Math.max(fromHash - 1, 0), total - 1) : 0, revealParam);
   // force the first render to animate even though cur didn't change
   slides[cur].classList.add('active');
+})();
+
+/* ---------- Slide 2: overwhelmed employee looks at every document ---------- */
+(() => {
+  const slide = document.querySelector('.s-story');
+  const nb = slide && slide.querySelector('.newbie');
+  if (!nb) return;
+  const bits = [...slide.querySelectorAll('.bit')];
+  const links = [...slide.querySelectorAll('.nb-links line')];
+  const vec = bits.map(b => {
+    const x = parseFloat(b.style.getPropertyValue('--x')), y = parseFloat(b.style.getPropertyValue('--y'));
+    const d = Math.hypot(x, y) || 1;
+    return [x / d, y / d];
+  });
+  let timer = null, cur = -1, delay = 700;
+
+  function look() {
+    let n;
+    do { n = Math.floor(Math.random() * bits.length); } while (n === cur);
+    if (cur >= 0) { bits[cur].classList.remove('looked'); links[cur] && links[cur].classList.remove('on'); }
+    cur = n;
+    const [ux, uy] = vec[n];
+    nb.style.setProperty('--hx', ux * 7 + 'px'); nb.style.setProperty('--hy', uy * 6 + 'px');
+    nb.style.setProperty('--ex', ux * 4 + 'px'); nb.style.setProperty('--ey', uy * 4 + 'px');
+    bits[n].classList.add('looked'); links[n] && links[n].classList.add('on');
+    delay = Math.max(260, delay * 0.9);          // looks around faster and faster
+    timer = setTimeout(look, delay);
+  }
+  function start() { if (timer) return; delay = 700; nb.classList.add('overwhelmed'); timer = setTimeout(look, 450); }
+  function stop() {
+    clearTimeout(timer); timer = null; nb.classList.remove('overwhelmed');
+    if (cur >= 0) { bits[cur].classList.remove('looked'); links[cur] && links[cur].classList.remove('on'); }
+    cur = -1; ['--hx', '--hy', '--ex', '--ey'].forEach(v => nb.style.removeProperty(v));
+  }
+  const sync = () => {
+    const on = slide.classList.contains('active') && slide.classList.contains('overwhelm') && !slide.classList.contains('converged');
+    on ? start() : stop();
+  };
+  new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+
+/* ---------- Slide 4: "Read more" on earlier steps that are shrunk and truncated ---------- */
+document.querySelectorAll('.q-more').forEach(btn => {
+  const target = document.querySelector('.s-question .' + btn.dataset.for);
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = target.classList.toggle('expanded');
+    btn.textContent = open ? 'Show less' : 'Read more';
+    btn.blur();                                   // keep →/Space for slide navigation
+  });
+});
+(() => {
+  const slide = document.querySelector('.s-question');
+  if (!slide) return;
+  const btns = [...slide.querySelectorAll('.q-more')];
+  const check = () => setTimeout(() => btns.forEach(btn => {
+    const t = slide.querySelector('.' + btn.dataset.for);
+    if (t.classList.contains('expanded')) { btn.classList.remove('not-needed'); return; }
+    btn.classList.toggle('not-needed', t.scrollHeight <= t.clientHeight + 2);   // hide when nothing is cut off
+  }), 650);
+  new MutationObserver(check).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  check();
 })();

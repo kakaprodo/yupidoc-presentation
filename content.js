@@ -21,9 +21,9 @@ window.CONTENT = {
     },
     cover: {
         menuTitle: "Where it all began",
-        kicker: "Where it all began",
+        kicker: "What is Yupidoc",
         description:
-            "Yupidoc makes documentation easy to write, access, and understand.",
+            "Yupidoc is a content management system that makes Information easy to write, access, and understand.",
         // Cover carousel: add, remove or reorder screenshots here
         carousel: [
             {
@@ -42,11 +42,16 @@ window.CONTENT = {
     },
     story: {
         menuTitle: "Born from a true story",
-        kicker: "Born from a true story",
+        kicker: "Born from a true story whereby",
         title: "Many organizations have ==data==, but lack ==accessible information==.",
         point1: "Their knowledge is **scattered across different places**, making it difficult to find the right information when it is needed.",
-        point2: "We have seen how badly this affects **tech companies, especially startups** — when onboarding new employees or sharing internal knowledge.",
-        conclusion: "That is where ==Yupidoc== comes in.",
+        point2: "We have seen how badly this was affecting employees' productivity, putting project deadlines at risk.",
+        // 3rd → press: the title and points 1–2 are replaced by this line
+        emphasis: "Especially for employees!",
+        // then, one per → press:
+        point3: "Oh, poor employees!",
+        point4: "You know, employees are sometimes given an **entire library** just to find **a single document**.",
+        conclusion: "And that is where ==Yupidoc== comes in.",
     },
     why: {
         menuTitle: "Why Yupidoc exists",
@@ -55,39 +60,34 @@ window.CONTENT = {
         cards: [
             {
                 title: "Centralize their knowledge",
-                text: "Bring company information together in one place.",
+                text: "",
             },
             {
-                title: "Make knowledge accessible",
-                text: "An AI assistant that finds the right information across the organization.",
+                title: "In very good-looking formats",
+                text: "That fit well for both internal use and external clients.",
             },
             {
-                title: "Reduce employee dependency",
-                text: "Every employee finds the answers they need without always relying on others.",
+                title: "And make it easily accessible",
+                text: "With the help of an AI assistant that finds the right information across the organization.",
             },
             {
-                title: "Support different formats",
-                text: "Documentation that can fit for internal usage and external clients.",
+                title: "To reduce employee dependency",
+                text: "So employees can find the answers they need without always relying on others.",
             },
         ],
-        // 5th → press: the cards are replaced by the "everything is live" cycle
-        live: {
-            kicker: "Live today",
-            title: "All these services are ==currently working==.",
-            status: "Live",
-            services: [
-                "Centralized knowledge",
-                "AI assistant",
-                "Self-service answers",
-                "Multiple formats",
-            ],
-        },
     },
     question: {
-        menuTitle: "A major shift",
-        kicker: "A major shift",
-        intro: "And After solving this problem, we have also observed another major shift in technology: **“Artificial Intelligence”**.",
-        statement: "AI is changing the way people are ==working==!",
+        menuTitle: "And that's not all",
+        title: "And that's ==not all==!",
+        // one per → press
+        mindful:
+            "Because we are mindful of how AI is changing the way people ==work==!",
+        industries:
+            "In almost every industry, tasks are being automated. Whether you are in ==finance==, ==software engineering==, ==sales== or elsewhere, this is affecting everybody.",
+        context:
+            "But for these AI automations to achieve a perfect result, the AI needs perfect ==instructions== and ==context==.",
+        // last → press: both lines appear together
+        questionLabel: "The biggest question for Yupidoc is:",
         question: "How do we help organizations ==adapt==?",
         // labels inside the AI automation illustration
         illustration: {
@@ -96,41 +96,18 @@ window.CONTENT = {
             outputs: ["Report sent", "Ticket solved", "Code reviewed"],
             status: "Automation running",
         },
-    },
-    aiEra: {
-        menuTitle: "Adapting to the AI era",
-        kicker: "Looking ahead",
-        title: "Yupidoc adaptation to the ==AI era==",
-        stages: [
-            {
-                label: "Today",
-                title: "AI is everywhere",
-                text: "AI tools are becoming part of almost every industry.",
-            },
-            {
-                label: "Tomorrow",
-                title: "Tasks get automated",
-                text: "Looking at where AI is heading, many tasks will increasingly be automated.",
-            },
-            {
-                label: "Always",
-                title: "Automation still needs people",
-                text: "To collaborate on how these tasks are performed.",
-            },
-        ],
-        peopleProvide: ["Decisions", "Instructions", "The right information"],
-        claim: "We believe ==Yupidoc== can become that place for collaboration.",
+        // illustration labels: experts scene and Yupidoc's question scene
+        questionChips: ["Teams", "AI agents", "Knowledge"],
+        contextScene: ["Instructions", "Context", "Perfect result", "Expert"],
     },
     yupiBrains: {
-        menuTitle: "Introducing YupiBrains",
-        kicker: "Introducing",
-        title: "==YupiBrains==",
+        menuTitle: "Introducing Yupi Brain",
+        title: "==Yupi Brain==",
         headline: "The intelligence behind automated tasks.",
-        subtitle:
-            "A bridge between company knowledge and the places where work happens.",
+        subtitle: "Where experts can collaborate on ==context== and ==instructions==.",
         cards: [
             {
-                title: "Brings knowledge closer to work",
+                title: "It brings knowledge closer to work",
                 text: "Provides AI agents, platforms and robots with the right information and instructions.",
             },
             {
@@ -138,14 +115,14 @@ window.CONTENT = {
                 text: "Lets different AI-powered tools access the knowledge they need from Yupidoc.",
             },
             {
-                title: "Learns from experience",
-                text: "Brings what's discovered during work back into Yupidoc, so its knowledge keeps growing.",
+                title: "It learns from experience",
+                text: "Brings back what's discovered during work into Yupidoc, so its knowledge keeps growing.",
             },
         ],
     },
     closing: {
         menuTitle: "Thank you",
         title: "Thank ==you==!",
-        callToAction: "Let’s find out how YupiBrain works",
+        callToAction: "Let’s find out how Yupi Brain works",
     },
 };

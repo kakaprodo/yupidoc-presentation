@@ -38,7 +38,7 @@ body {
   font-family: "Poppins", system-ui, sans-serif;
   color: var(--black);
   -webkit-font-smoothing: antialiased;
-  user-select: none;
+  user-select: text;
 }
 h1, h2, h3, p { margin: 0; }
 b { font-weight: 600; color: var(--black); }
@@ -541,7 +541,6 @@ h3 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -.01e
 .ty-title { margin: 0; font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--black); }
 
 /* ---------- Slide 3, step 5: all services live (replaces the cards) ---------- */
-.s-why { position: relative; }
 .live-step { position: absolute; width: 0; height: 0; }
 .s-why .why-head, .s-why .why-cards { transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease); }
 .s-why.why-live .why-head, .s-why.why-live .why-cards { opacity: 0; transform: scale(.96); filter: blur(8px); pointer-events: none; }
@@ -618,3 +617,228 @@ h3 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -.01e
 .lv-node { padding: 26px 16px 18px; gap: 12px; }
 .lv-node b { font-size: 24px; }
 .lv-node { min-height: 150px; justify-content: center; }
+
+/* Slide 2: points 1–2 swap out for points 3–4 */
+.pts-swap { display: grid; }
+.pts { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 32px; transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease), visibility 0s; }
+.s-story.swapped .pts-a { opacity: 0; transform: translateY(-24px); filter: blur(6px); visibility: hidden; transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
+.s-story .pts-b .point.step.shown { transition-delay: .35s; }
+.point-big p { font-size: 52px; font-weight: 700; line-height: 1.15; color: var(--indigo); }
+.point-big { align-items: center; }
+
+/* Slide 2: no empty space under points 3–4; keep the column anchored to the top so nothing jumps */
+.s-story.swapped .pts-a { position: absolute; inset: 0 0 auto 0; }
+.pts-swap { position: relative; }
+.story-left { align-self: start; margin-top: 90px; }
+
+/* Slide 2: overwhelmed employee (driven by script.js while .swapped and not .converged) */
+.nb-links line { stroke: var(--black); stroke-opacity: .14; stroke-width: 2; stroke-dasharray: 5 7; opacity: 0; transition: opacity .5s, stroke .2s, stroke-opacity .2s; animation: dash 6s linear infinite; }
+.s-story.overwhelm:not(.converged) .nb-links line { opacity: 1; }
+.nb-links line.on { stroke: var(--indigo); stroke-opacity: 1; stroke-width: 3; }
+.nb-head { transform: translate(var(--hx, 0px), var(--hy, 0px)); transition: transform .22s cubic-bezier(.3,1.4,.5,1); }
+.nb-face { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .18s ease-out; }
+.nb-eye { fill: var(--black); }
+.nb-mouth { fill: none; stroke: var(--black); stroke-width: 2.4; stroke-linecap: round; opacity: 0; transition: opacity .3s; }
+.newbie.overwhelmed .nb-mouth { opacity: 1; }
+.newbie.overwhelmed svg { animation: nbShake .35s ease-in-out infinite; }
+@keyframes nbShake { 25% { transform: translateX(-2px) rotate(-1deg); } 75% { transform: translateX(2px) rotate(1deg); } }
+.newbie.overwhelmed .q { animation-duration: 1s; }
+.sweat { position: absolute; width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--indigo); opacity: 0; }
+.sw1 { left: 44px; top: 30px; } .sw2 { right: 40px; top: 24px; width: 9px; height: 12px; }
+.newbie.overwhelmed .sweat { animation: sweat 1.1s ease-in infinite; }
+.newbie.overwhelmed .sw2 { animation-delay: -.55s; }
+@keyframes sweat { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(26px); } }
+.bit.looked { z-index: 4; }
+.bit.looked .bit-in { border-color: var(--indigo); color: var(--indigo); box-shadow: 0 0 0 6px var(--indigo-soft), var(--shadow); }
+.bit.looked .bit-in .ic { color: var(--indigo); opacity: 1; }
+
+/* Slide 2: when "Oh, poor employees!" appears it becomes XL, and the title steps back */
+.story-left h2 { transition: font-size .7s var(--ease), font-weight .7s; }
+.story-left h2 .grad { transition: color .7s; }
+.point-big p { font-size: 88px; line-height: 1.05; letter-spacing: -.02em; }
+.point-big .pi { width: 84px; height: 84px; border-radius: 24px; font-size: 40px; }
+.point-big p { color: var(--black); }
+
+/* Slide 2: overwhelmed employee + the documents he looks at flash red */
+:root { --red: #DC2626; --red-soft: rgba(220,38,38,.12); }
+.newbie .nb-body, .newbie .nb-mouth { transition: stroke .4s; }
+.newbie .nb-eye, .newbie .nb-bg { transition: fill .4s, stroke .4s; }
+.newbie.overwhelmed .nb-body, .newbie.overwhelmed .nb-mouth { stroke: var(--red); }
+.newbie.overwhelmed .nb-eye { fill: var(--red); }
+.newbie.overwhelmed .nb-bg { fill: var(--red-soft); stroke: rgba(220,38,38,.45); }
+.newbie.overwhelmed .q, .newbie.overwhelmed .sweat { color: var(--red); background-color: transparent; }
+.newbie.overwhelmed .sweat { background: var(--red); }
+.nb-links line.on { stroke: var(--red); }
+.bit.looked .bit-in { border-color: var(--red); color: var(--red); box-shadow: 0 0 0 6px var(--red-soft), var(--shadow); animation: bob 5s ease-in-out infinite var(--f), redFlash .35s ease-out; }
+.bit.looked .bit-in .ic { color: var(--red); }
+@keyframes redFlash { from { background: rgba(220,38,38,.18); } to { background: var(--white); } }
+
+/* Slide 2: title → "Especially for employees!" */
+.title-swap { display: grid; position: relative; }
+.ts-a, .ts-b { grid-area: 1 / 1; transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease), visibility 0s; }
+.ts-b { font-size: 60px; opacity: 0; visibility: hidden; transform: translateY(24px); filter: blur(6px); }
+.s-story.swapped .ts-a { position: absolute; inset: 0 0 auto 0; opacity: 0; visibility: hidden; transform: translateY(-24px); filter: blur(6px); transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
+.s-story.swapped .ts-b { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: .25s; }
+.swap-step { position: absolute; width: 0; height: 0; }
+
+/* =========================================================
+   SLIDE 4 — "And that's not all!" (3 steps, 3 scenes)
+========================================================= */
+.s-question .shift-left { gap: 30px; }
+.q-title { font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.q-mindful { font-size: 44px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; color: var(--black); }
+.q-industries { font-size: 30px; line-height: 1.5; color: var(--black); }
+.q-final { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.q-label { font-size: 26px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--indigo); }
+.q-final .shift-question { font-size: 80px; }
+
+.qart { position: relative; width: 820px; height: 640px; }
+.qart .auto { position: absolute; inset: 0; }
+.qscene { position: absolute; inset: 0; transition: opacity .7s var(--ease), transform .8s var(--ease), filter .7s var(--ease), visibility 0s; }
+.qscene.sc2, .qscene.sc3 { opacity: 0; visibility: hidden; transform: scale(.94); filter: blur(8px); transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
+.s-question.qs2 .qscene.sc1 { opacity: 0; visibility: hidden; transform: scale(.94); filter: blur(8px); transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
+.s-question.qs2:not(.qs3) .qscene.sc2,
+.s-question.qs3 .qscene.sc3 { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .7s var(--ease) .3s, transform .8s var(--ease) .3s, filter .7s var(--ease) .3s, visibility 0s; }
+
+/* scene 2: industries being automated around spinning gears */
+.sc2-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc2-lines path { fill: none; stroke: var(--indigo-line); stroke-width: 2.5; stroke-dasharray: 8 9; animation: lvDash 1s linear infinite; }
+.sc2-core { position: absolute; left: 410px; top: 320px; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; background: var(--white); box-shadow: var(--shadow), 0 0 0 14px var(--indigo-soft); display: grid; place-items: center; }
+.sc2-gears { width: 190px; height: 190px; }
+.ind-card { position: absolute; width: 340px; display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: 22px; background: var(--white); border: 1px solid var(--black-line); box-shadow: var(--shadow); }
+.ind-card-more { border-style: dashed; }
+.ic-tile { width: 56px; height: 56px; flex: none; border-radius: 16px; background: var(--indigo); color: var(--white); display: grid; place-items: center; font-size: 28px; }
+.ind-card-more .ic-tile { background: var(--indigo-soft); color: var(--indigo); }
+.ind-body { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ind-body b { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.ind-bar { display: block; height: 8px; border-radius: 99px; background: var(--indigo-soft); overflow: hidden; }
+.ind-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--indigo); }
+.ind-done { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; color: var(--indigo); opacity: 0; }
+.ind-done .ic { font-size: 18px; stroke-width: 3; }
+.s-question.qs2 .ind-bar i { animation: indFill 2.6s var(--ease) infinite; animation-delay: var(--d); }
+.s-question.qs2 .ind-done { animation: indDone 2.6s ease infinite; animation-delay: var(--d); }
+@keyframes indFill { 0% { width: 0; } 55%, 100% { width: 100%; } }
+@keyframes indDone { 0%, 50% { opacity: 0; transform: translateY(4px); } 60%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* scene 3: Yupidoc and its big question */
+.q3-orbit { position: absolute; left: 410px; top: 330px; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; border: 2px dashed var(--indigo-mid); animation: spin 50s linear infinite; }
+.q3-orbit.o2 { width: 360px; height: 360px; margin: -180px 0 0 -180px; border: 2px dotted var(--indigo-line); animation-direction: reverse; animation-duration: 30s; }
+.q3-core { position: absolute; left: 410px; top: 330px; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: var(--white); box-shadow: var(--shadow), 0 0 0 14px var(--indigo-soft); display: grid; place-items: center; }
+.q3-core img { width: 128px; height: 128px; object-fit: contain; position: relative; }
+.q3-pulse { position: absolute; inset: -20px; border-radius: 50%; border: 2px solid var(--indigo-line); animation: lvRing 2.4s ease-out infinite; }
+.q3-bubble { position: absolute; left: 520px; top: 70px; width: 120px; height: 120px; border-radius: 50% 50% 50% 10%; background: var(--indigo); color: var(--white); font-size: 80px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 24px 50px -18px rgba(79,70,229,.7); animation: bubbleBob 2.6s ease-in-out infinite; }
+@keyframes bubbleBob { 50% { transform: translateY(-12px) rotate(-6deg); } }
+.q3-chip { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 16px; background: var(--white); border: 1px solid var(--indigo-mid); box-shadow: var(--shadow); font-size: 22px; font-weight: 600; animation: floaty 5s ease-in-out infinite; }
+.q3-chip .ic { font-size: 24px; color: var(--indigo); }
+.q3-chip.c1 { left: 40px; top: 120px; }
+.q3-chip.c2 { left: 30px; top: 470px; animation-delay: -1.7s; }
+.q3-chip.c3 { right: 30px; top: 450px; animation-delay: -3.4s; }
+.q3-spark { position: absolute; color: var(--indigo); font-size: 30px; animation: twinkle 2.4s ease-in-out infinite; }
+.q3-spark.s1 { left: 250px; top: 60px; } .q3-spark.s2 { right: 60px; top: 260px; font-size: 22px; animation-delay: -.8s; } .q3-spark.s3 { left: 300px; bottom: 40px; font-size: 24px; animation-delay: -1.6s; }
+.reveal-all .qscene { transition: none !important; }
+.q-final .shift-question { font-size: 68px; line-height: 1.08; }
+
+/* Slide 4: opening title in the middle; illustration + left column from the 1st → press.
+   The current step is big, previous steps drop to normal size. */
+.q-intro { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 150px; line-height: 1; font-weight: 800; letter-spacing: -.035em; transition: opacity .6s var(--ease), transform .8s var(--ease), filter .6s var(--ease), visibility 0s; }
+.s-question.qs1 .q-intro { opacity: 0 !important; visibility: hidden; transform: scale(.7) translateY(-80px); filter: blur(10px); transition: opacity .5s var(--ease), transform .7s var(--ease), filter .5s var(--ease), visibility 0s .7s; }
+
+.s-question .q-title, .s-question .qart { opacity: 0; visibility: hidden; transform: translateY(30px); transition: opacity .7s var(--ease), transform .8s var(--ease), visibility 0s .8s; }
+.s-question .qart { transform: translateX(60px) scale(.96); }
+.s-question.qs1 .q-title, .s-question.qs1 .qart { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--ease) .35s, transform .8s var(--ease) .35s, visibility 0s; }
+
+.s-question .shift-left { gap: 26px; }
+.s-question .q-title { font-size: 40px; line-height: 1.15; }
+.q-mindful, .q-industries, .q-final .shift-question, .q-label {
+  transition: opacity .75s var(--ease), transform .85s var(--ease), filter .75s var(--ease), font-size .6s var(--ease), line-height .6s var(--ease), font-weight .6s;
+}
+/* normal (previous) size */
+.q-mindful, .q-industries { font-size: 28px; line-height: 1.5; font-weight: 500; letter-spacing: 0; }
+/* current = big */
+.s-question.qs1:not(.qs2) .q-mindful { font-size: 56px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.s-question.qs2:not(.qs3) .q-industries { font-size: 40px; line-height: 1.35; font-weight: 600; }
+.q-final .shift-question { font-size: 72px; line-height: 1.08; }
+.q-intro { display: block; inset: auto 0 auto 0; top: 50%; transform: translateY(-50%); padding: 0 120px; }
+.s-question.qs1 .q-intro { transform: translateY(-50%) scale(.7) translateY(-80px); }
+
+/* Slide 4: "AI needs perfect instructions and context" step + scene */
+.q-context { font-size: 28px; line-height: 1.5; font-weight: 500; color: var(--black);
+  transition: opacity .75s var(--ease), transform .85s var(--ease), filter .75s var(--ease), font-size .6s var(--ease), line-height .6s var(--ease), font-weight .6s; }
+.s-question.qsc:not(.qs3) .q-context { font-size: 44px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.s-question.qsc.qs2 .q-industries { font-size: 28px; line-height: 1.5; font-weight: 500; }
+
+.qscene.sc2b { opacity: 0; visibility: hidden; transform: scale(.94); filter: blur(8px); transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
+.s-question.qsc.qs2 .qscene.sc2 { opacity: 0; visibility: hidden; transform: scale(.94); filter: blur(8px); transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
+.s-question.qsc:not(.qs3) .qscene.sc2b { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .7s var(--ease) .3s, transform .8s var(--ease) .3s, filter .7s var(--ease) .3s, visibility 0s; }
+
+.sc2b-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sc2b-lines path { fill: none; stroke: var(--indigo-line); stroke-width: 3; stroke-dasharray: 9 9; animation: lvDash 1s linear infinite; }
+.cx-dot { fill: var(--indigo); }
+.cx-in { position: absolute; left: 20px; width: 230px; display: flex; align-items: center; gap: 14px; padding: 22px 20px; border-radius: 22px; background: var(--white); border: 2px solid var(--indigo); box-shadow: var(--shadow); animation: floaty 4s ease-in-out infinite; }
+.cx-in.c2 { animation-delay: -2s; }
+.cx-in b { font-size: 26px; font-weight: 700; }
+.cx-ai { position: absolute; left: 380px; top: 240px; width: 160px; height: 160px; border-radius: 36px; background: var(--indigo); color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 56px; font-weight: 800; box-shadow: 0 30px 60px -20px rgba(79,70,229,.7), 0 0 0 14px var(--indigo-soft); animation: cxPulse 2.4s ease-in-out infinite; }
+.cx-ai .ic { font-size: 34px; }
+@keyframes cxPulse { 50% { box-shadow: 0 30px 60px -20px rgba(79,70,229,.7), 0 0 0 26px var(--indigo-soft); } }
+.cx-out { position: absolute; left: 600px; top: 228px; width: 210px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 16px; border-radius: 22px; background: var(--white); border: 1px solid var(--indigo-mid); box-shadow: var(--shadow); text-align: center; }
+.cx-out b { font-size: 24px; font-weight: 700; }
+.cx-out .ok { width: 48px; height: 48px; border-radius: 50%; background: var(--indigo); color: var(--white); display: grid; place-items: center; font-size: 26px; }
+.cx-out .ok .ic { stroke-width: 3; }
+.cx-stars { color: var(--indigo); font-size: 22px; letter-spacing: 4px; }
+.s-question.qsc .cx-out { animation: cxPop 2.4s ease-in-out infinite; }
+@keyframes cxPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.cx-in { left: 10px; width: 280px; } .cx-in b { white-space: nowrap; }
+/* scene 2b: experts feeding the AI with knowledge */
+.cx-expert { position: absolute; left: 10px; width: 290px; height: 160px; display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto auto; column-gap: 16px; align-content: center; padding: 0 18px; border-radius: 24px; background: var(--white); border: 2px solid var(--indigo); box-shadow: var(--shadow); animation: floaty 4s ease-in-out infinite; }
+.cx-expert.e2 { animation-delay: -2s; }
+.cx-av { grid-row: 1 / 3; position: relative; width: 96px; height: 96px; border-radius: 50%; background: var(--indigo-soft); color: var(--indigo); display: grid; place-items: center; font-size: 50px; align-self: center; }
+.cx-av > .ic { stroke-width: 1.8; }
+.cx-badge { position: absolute; right: -6px; bottom: -4px; width: 40px; height: 40px; border-radius: 12px; background: var(--indigo); color: var(--white); display: grid; place-items: center; font-size: 22px; box-shadow: 0 0 0 4px var(--white); animation: cxBadge 2s ease-in-out infinite; }
+.cx-expert.e2 .cx-badge { animation-delay: -1s; }
+@keyframes cxBadge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px) rotate(-6deg); } }
+.cx-expert small { align-self: end; font-size: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo); }
+.cx-expert b { align-self: start; font-size: 26px; font-weight: 700; white-space: nowrap; }
+.cx-doc rect { fill: var(--white); stroke: var(--indigo); stroke-width: 2.5; }
+.cx-doc path { fill: none; stroke: var(--indigo); stroke-width: 2.5; stroke-linecap: round; }
+.cx-expert { width: 310px; grid-template-columns: 84px 1fr; } .cx-av { width: 84px; height: 84px; font-size: 52px; } .cx-expert b { font-size: 24px; }
+
+/* Slide 4: no illustration on the "mindful" step; the AI pipeline shows on the industries step */
+.s-question.qs1:not(.qs2) .qart { opacity: 0; visibility: hidden; transform: translateX(60px) scale(.96); }
+.s-question.qs2:not(.qsc) .qscene.sc1 { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .7s var(--ease) .3s, transform .8s var(--ease) .3s, filter .7s var(--ease) .3s, visibility 0s; }
+
+/* Slide 4: opening shows the title + "mindful" line together, centred */
+.q-intro h2 { font-size: 130px; line-height: 1; font-weight: 800; letter-spacing: -.035em; }
+.q-intro-sub { margin: 44px auto 0; max-width: 1400px; font-size: 54px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--black); }
+.s-question .q-mindful { opacity: 0; visibility: hidden; transition: opacity .7s var(--ease) .35s, visibility 0s; }
+.s-question.qs1 .q-mindful { opacity: 1; visibility: visible; }
+
+/* Slide 4: earlier steps (except the title) become small and truncated, with "Read more" */
+.q-more { display: none; align-self: flex-start; margin-top: -22px; padding: 0; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--indigo); cursor: pointer; }
+.q-more:hover { text-decoration: underline; }
+.slide.s-question.qs1 .q-mindful,
+.slide.s-question.qsc.qs2 .q-industries,
+.slide.s-question.qs3.qsc .q-context {
+  font-size: 22px; line-height: 1.45; font-weight: 500; letter-spacing: 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
+}
+.s-question .q-mindful.expanded, .s-question .q-industries.expanded, .s-question .q-context.expanded { -webkit-line-clamp: unset; }
+.s-question.qs1 .q-more[data-for="q-mindful"],
+.s-question.qsc .q-more[data-for="q-industries"],
+.s-question.qs3 .q-more[data-for="q-context"] { display: inline-block; }
+.s-question .q-more.not-needed { display: none !important; }
+
+/* Slide 4 fixes: "Read more" must win over the truncation rule */
+.slide.s-question .q-mindful.expanded,
+.slide.s-question .q-industries.expanded,
+.slide.s-question .q-context.expanded { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; }
+
+/* Slide 4: no animation on text that is already on screen — only the new step fades in.
+   Size changes are instant, and the column is anchored to the top so nothing jumps around. */
+.s-question .q-mindful, .s-question .q-industries, .s-question .q-context,
+.s-question .q-final .shift-question, .s-question .q-label {
+  transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s var(--ease), visibility 0s;
+}
+.s-question .q-title { transition: opacity .6s var(--ease), transform .7s var(--ease), visibility 0s; }
+.s-question .shift-grid { align-items: start; }
+.s-question .shift-left { margin-top: 130px; }
+.s-question .qart { align-self: center; }
