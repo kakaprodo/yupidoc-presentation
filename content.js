@@ -45,12 +45,9 @@ window.CONTENT = {
         kicker: "Born from a true story whereby",
         title: "Many organizations have ==data==, but lack ==accessible information==.",
         point1: "Their knowledge is **scattered across different places**, making it difficult to find the right information when it is needed.",
+        // one per → press, in this order: point1, point4, point2
         point2: "We have seen how badly this was affecting employees' productivity, putting project deadlines at risk.",
-        // 3rd → press: the title and points 1–2 are replaced by this line
-        emphasis: "Especially for employees!",
-        // then, one per → press:
-        point3: "Oh, poor employees!",
-        point4: "You know, employees are sometimes given an **entire library** just to find **a single document**.",
+        point4: "Employees were sometimes given an **entire library** just to find **a single document**.",
         conclusion: "And that is where ==Yupidoc== comes in.",
     },
     why: {
@@ -77,18 +74,18 @@ window.CONTENT = {
         ],
     },
     question: {
-        menuTitle: "And that's not all",
-        title: "And that's ==not all==!",
-        // one per → press
-        mindful:
-            "Because we are mindful of how AI is changing the way people ==work==!",
-        industries:
-            "In almost every industry, tasks are being automated. Whether you are in ==finance==, ==software engineering==, ==sales== or elsewhere, this is affecting everybody.",
+        menuTitle: "Knowledge is changing",
+        title: "But the way organizations use their knowledge is ==changing==.",
+        // shown in the middle, one per → press (after the title)
+        previously:
+            "Previously, organizational knowledge helped ==employees== understand and perform their work.",
+        now: "Now, ==AI== is becoming part of how that work ==gets done==.",
         context:
-            "But for these AI automations to achieve a perfect result, the AI needs perfect ==instructions== and ==context==.",
+            "And through our research and experience, we've come to understand that, the ==effectiveness== of AI depends heavily on the ==knowledge== and ==context== it has access to.",
         // last → press: both lines appear together
         questionLabel: "The biggest question for Yupidoc is:",
-        question: "How do we help organizations ==adapt==?",
+        question:
+            "How do we help organizations make their knowledge accessible to both ==people== and ==AI==?",
         // labels inside the AI automation illustration
         illustration: {
             inputs: ["Documents", "Emails", "Data"],
@@ -103,8 +100,8 @@ window.CONTENT = {
     yupiBrains: {
         menuTitle: "Introducing Yupi Brain",
         title: "==Yupi Brain==",
-        headline: "The intelligence behind automated tasks.",
-        subtitle: "Where experts can collaborate on ==context== and ==instructions==.",
+        headline:
+            "The ==bridge== between the company's knowledge and the systems where ==AI-powered work== happens.",
         cards: [
             {
                 title: "It lets any platform connect",
@@ -112,7 +109,7 @@ window.CONTENT = {
             },
             {
                 title: "It learns from experience",
-                text: "Brings back what's discovered during work into Yupidoc, so its knowledge keeps growing.",
+                text: "It improves its own knowledge through what is discovered during work.",
             },
         ],
     },

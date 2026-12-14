@@ -126,30 +126,18 @@
       <div class="story-grid">
         <div class="story-left">
           <div class="kicker reveal" style="--i:0"><span class="kdot"></span><span data-text="story.kicker"></span></div>
-          <!-- title is replaced by "Especially for employees!" on the 3rd → press -->
-          <div class="title-swap">
-            <div class="ts-a"><h2 class="reveal" style="--i:1" data-text="story.title"></h2></div>
-            <h2 class="ts-b" data-text="story.emphasis"></h2>
-          </div>
+          <h2 class="reveal" style="--i:1" data-text="story.title"></h2>
 
-          <!-- points 1–2 are replaced by points 3–4 on the 3rd → press -->
-          <div class="pts-swap">
-            <div class="pts pts-a">
-              <div class="point step">
-                <p data-text="story.point1"></p>
-              </div>
-              <div class="point step">
-                <p data-text="story.point2"></p>
-              </div>
+          <!-- one per → press; earlier points shrink when a new one appears -->
+          <div class="pts story-pts">
+            <div class="point step sp1" data-slide-class="sp1on">
+              <p data-text="story.point1"></p>
             </div>
-            <div class="pts pts-b">
-              <span class="step swap-step" data-slide-class="swapped"></span>
-              <div class="point point-big step" data-slide-class="overwhelm">
-                <p data-text="story.point3"></p>
-              </div>
-              <div class="point step">
-                <p data-text="story.point4"></p>
-              </div>
+            <div class="point step sp2" data-slide-class="sp2on overwhelm">
+              <p data-text="story.point4"></p>
+            </div>
+            <div class="point step sp3" data-slide-class="sp3on">
+              <p data-text="story.point2"></p>
             </div>
           </div>
           <div class="comes-in step fx-zoom" data-slide-class="converged" data-text="story.conclusion"></div>
@@ -162,7 +150,7 @@
               <path d="M-250 -280 L 220 -250 L 300 40 L -60 190 L -300 230 L -310 -40 Z"/>
               <path d="M-250 -280 L -60 190 M 220 -250 L -300 230 M 140 280 L -310 -40 M 300 40 L -250 -280"/>
             </g>
-            <!-- employee ↔ every document (shown while "Oh, poor employees!" is on screen) -->
+            <!-- employee ↔ every document (shown from the "entire library" step) -->
             <g class="nb-links"><line x2="-250" y2="-280"/><line x2="220" y2="-250"/><line x2="290" y2="40"/><line x2="150" y2="290"/><line x2="-90" y2="200"/><line x2="-280" y2="250"/><line x2="-300" y2="-40"/><line x2="40" y2="-140"/></g>
             <g class="spokes">
               <circle r="270" class="ring"/>
@@ -328,20 +316,19 @@
          SLIDE 4 — THE QUESTION
     ========================================================== -->
     <section class="slide s-question" data-title-key="question.menuTitle">
-      <!-- opening: title + "mindful" line together in the middle, no illustration -->
-      <div class="q-intro reveal" style="--i:0">
-        <h2 data-text="question.title"></h2>
-        <p class="q-intro-sub" data-text="question.mindful"></p>
+      <!-- opening, in the middle, no illustration: title, then one sentence per → press -->
+      <div class="q-intro">
+        <h2 class="reveal" style="--i:0" data-text="question.title"></h2>
+        <p class="q-intro-sub step" data-text="question.previously"></p>
+        <p class="q-intro-sub step" data-text="question.now"></p>
       </div>
 
       <div class="shift-grid">
         <div class="shift-left">
           <h2 class="q-title" data-text="question.title"></h2>
-          <p class="q-mindful" data-text="question.mindful"></p>
+          <p class="q-mindful"><span data-text="question.previously"></span> <span data-text="question.now"></span></p>
           <button class="q-more" data-for="q-mindful" type="button">Read more</button>
-          <p class="q-industries step" data-slide-class="qs1 qs2" data-text="question.industries"></p>
-          <button class="q-more" data-for="q-industries" type="button">Read more</button>
-          <p class="q-context step" data-slide-class="qsc" data-text="question.context"></p>
+          <p class="q-context step" data-slide-class="qs1 qs2 qsc" data-text="question.context"></p>
           <button class="q-more" data-for="q-context" type="button">Read more</button>
           <div class="q-final step fx-zoom" data-slide-class="qs3">
             <p class="q-label" data-text="question.questionLabel"></p>
@@ -443,17 +430,24 @@
          SLIDE 5 — INTRODUCING YUPIBRAINS
     ========================================================== -->
     <section class="slide s-brains" data-title-key="yupiBrains.menuTitle">
+      <!-- opening, centred: mascot, name, then the headline -->
+      <div class="brains-intro">
+        <div class="bi-mascot"><span class="bn-burst"></span><img src="assets/img/yupi-brain.png" alt="Yupi Brain robot"></div>
+        <h2 class="bi-title" data-text="yupiBrains.title"></h2>
+        <p class="bi-headline" data-text="yupiBrains.headline"></p>
+      </div>
+
+      <!-- shown from the 1st → press, together with the illustration and the first card -->
       <div class="brains-head">
         <div>
-          <h2 class="brains-title reveal" style="--i:1" data-text="yupiBrains.title"></h2>
+          <h2 class="brains-title" data-text="yupiBrains.title"></h2>
         </div>
-        <div class="brains-sub reveal" style="--i:2">
+        <div class="brains-sub">
           <p class="bs-big" data-text="yupiBrains.headline"></p>
-          <p data-text="yupiBrains.subtitle"></p>
         </div>
       </div>
 
-      <div class="bridge reveal" style="--i:3">
+      <div class="bridge">
         <svg class="bridge-svg" viewBox="0 0 1680 420">
           <defs>
             <linearGradient id="lineGrad" x1="0" x2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
@@ -514,7 +508,7 @@
       </div>
 
       <div class="brains-cards">
-        <article class="bcard step" data-slide-class="st-out st-connect">
+        <article class="bcard step" data-slide-class="bx st-out st-connect">
           <span class="bc-ic bc-cyan"><svg class="ic"><use href="#i-plug"/></svg></span>
           <div><h3 data-text="yupiBrains.cards.0.title"></h3><p data-text="yupiBrains.cards.0.text"></p></div>
         </article>
