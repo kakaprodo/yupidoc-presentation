@@ -854,8 +854,7 @@ h3 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -.01e
 /* Slide 2: title stays; earlier points become very small (no font-size transition = no blinking) */
 .s-story .story-pts { gap: 20px; margin-top: 8px; }
 .s-story .story-pts .point p { transition: color .4s var(--ease); }
-.s-story.sp2on .sp1 p,
-.s-story.sp3on .sp2 p,
+.s-story.sp3on .sp1 p,
 .s-story.converged .sp3 p { font-size: 20px; line-height: 1.45; color: #6B7280; }
 
 /* slide 4 intro: title + one sentence per step, pulled toward the centre */
@@ -890,3 +889,4 @@ h3 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -.01e
 .slide.s-brains.active.bx .bridge .bn-burst { animation: brainBurst 1.2s ease-out 1.05s both; }
 .reveal-all .s-brains .brain-node, .reveal-all .s-brains .bi-mascot, .reveal-all .s-brains .bi-title, .reveal-all .s-brains .bi-headline { animation: none; opacity: 1; }
 .s-brains .brains-sub .bs-big { font-size: 30px; line-height: 1.3; }
+.s-close .cta { margin-top: 36px; }

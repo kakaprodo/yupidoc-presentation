@@ -45,9 +45,8 @@ window.CONTENT = {
         kicker: "Born from a true story whereby",
         title: "Many organizations have ==data==, but lack ==accessible information==.",
         point1: "Their knowledge is **scattered across different places**, making it difficult to find the right information when it is needed.",
-        // one per → press, in this order: point1, point4, point2
+        // one per → press
         point2: "We have seen how badly this was affecting employees' productivity, putting project deadlines at risk.",
-        point4: "Employees were sometimes given an **entire library** just to find **a single document**.",
         conclusion: "And that is where ==Yupidoc== comes in.",
     },
     why: {
@@ -104,7 +103,7 @@ window.CONTENT = {
             "The ==bridge== between the company's knowledge and the systems where ==AI-powered work== happens.",
         cards: [
             {
-                title: "It lets any platform connect",
+                title: "It lets any AI agent connect",
                 text: "So different AI-powered tools can access the knowledge they need from Yupidoc.",
             },
             {
@@ -114,8 +113,7 @@ window.CONTENT = {
         ],
     },
     closing: {
-        menuTitle: "Thank you",
-        title: "Thank ==you==!",
-        callToAction: "Let’s find out how Yupi Brain works",
+        menuTitle: "What's next",
+        callToAction: "Let’s find out how Yupidoc works",
     },
 };
