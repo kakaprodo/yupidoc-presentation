@@ -67,8 +67,8 @@ window.CONTENT = {
                 text: "With the help of an AI assistant that finds the right information across the organization.",
             },
             {
-                title: "To reduce employee dependency",
-                text: "So employees can find the answers they need without always relying on others.",
+                title: "To reduce dependency",
+                text: "So every team member can find the answers they need without always relying on others.",
             },
         ],
     },
@@ -80,7 +80,7 @@ window.CONTENT = {
             "Previously, organizational knowledge helped ==employees== understand and perform their work.",
         now: "Now, ==AI== is becoming part of how that work ==gets done==.",
         context:
-            "And through our research and experience, we've come to understand that, the ==effectiveness== of AI depends heavily on the ==knowledge== and ==context== it has access to.",
+            "And through our research, we've come to understand that, the ==effectiveness== of AI depends on the ==knowledge== and ==context== it has access to.",
         // last → press: both lines appear together
         questionLabel: "The biggest question for Yupidoc is:",
         question:
