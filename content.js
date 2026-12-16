@@ -60,7 +60,7 @@ window.CONTENT = {
             },
             {
                 title: "In very good-looking formats",
-                text: "That fit well for both internal use and external clients.",
+                text: "That fit well for both team members and external clients.",
             },
             {
                 title: "And make it easily accessible",
@@ -115,5 +115,15 @@ window.CONTENT = {
     closing: {
         menuTitle: "What's next",
         callToAction: "Let’s find out how Yupidoc works",
+    },
+    // Last slide: promo with QR code (put your QR image at assets/img/yupi-qrcode.png)
+    promo: {
+        menuTitle: "yupidoc.com",
+        narrative:
+            "Where a ==single source of knowledge== serves team members, clients, and AI agents.",
+        targets: ["Team members", "Clients", "AI agents"],
+        targetsSub: ["Find answers fast", "Clear docs", "Right context"],
+        scan: "Scan to visit",
+        url: "yupidoc.com",
     },
 };
